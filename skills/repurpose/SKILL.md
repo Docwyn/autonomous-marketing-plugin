@@ -29,10 +29,14 @@ description: Repurpose one video for every placement: resize to 9:16, 1:1, 16:9 
 - **One good take, then scale.** Make one version, show it, and only batch variations once the user
   likes the direction.
 - **Wait properly.** After a start, call `wait_for_job` until `done` is true. Never invent results.
+- **Hear it, not only see it.** A video ad has a voice that introduces the product. Before you copy or plan
+  from any reference, read `sound` in `view_contact_sheet` (every spoken line, who says it, when) and
+  match its delivery with our own words. Leave the voice out only when the user asks for that, or the
+  reference has no speech and the user confirms. A finished ad with `sound.speech` false is not finished.
 - **Check before you deliver.** When the skill makes an ad, review the finished render before
   handing it over: `view_contact_sheet` on a finished video (free) to see its frames, `analyze_ad`
   for a full breakdown (include its small cost in the quote), or look at the image yourself. Re-render a weak take instead of shipping it.
-- **Save to a run folder.** Once per run, `mkdir -p ~/Downloads/autonomous/<skill>-<YYYYMMDD-HHMM>/`
+- **Save to a run folder.** Once per run, `mkdir -p ~/Downloads/mantinea/<skill>-<YYYYMMDD-HHMM>/`
   and reuse it for follow-ups. Download every deliverable into it with a descriptive file name and
   give the user a link to the local file.
 - **Brand first.** Read `get_brand` (voice, audience, products, claims) before writing copy, and never

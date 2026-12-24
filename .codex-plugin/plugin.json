@@ -1,7 +1,7 @@
 {
-  "name": "autonomous-marketing",
-  "version": "1.2.0",
-  "description": "Make performance ads with Autonomous Marketing: UGC talking-actor ads, product demos, hook tests, translation packs, static ads, competitor research, weekly ad batches and a media router for any single generate or edit request, every paid step quoted before it runs.",
+  "name": "mantinea",
+  "version": "1.3.0",
+  "description": "Make performance ads with Mantinea: UGC talking-actor ads, product demos, hook tests, translation packs, static ads, competitor research, weekly ad batches and a media router for any single generate or edit request, every paid step quoted before it runs.",
   "author": { "name": "Mantinea", "url": "https://app.mantinea.com" },
   "homepage": "https://app.mantinea.com/docs#claude-plugin",
   "license": "Proprietary",
@@ -9,9 +9,9 @@
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",
   "interface": {
-    "displayName": "Autonomous Marketing",
+    "displayName": "Mantinea",
     "shortDescription": "Make performance ads with AI",
-    "longDescription": "Autonomous Marketing by Mantinea makes performance ads: creator-style talking-actor videos, product demos with real screenshots, hook tests, static ads in every feed size, translation packs in up to 10 languages, competitor research from the public Ad Library and weekly ad batches. The bundled skills guide the brief, the script, the casting and the checks, and route any single generate or edit request to the right tool on the Autonomous Marketing MCP server. An Autonomous Marketing account is required. Generation spends workspace credits, and every paid step is quoted and confirmed before it runs.",
+    "longDescription": "Mantinea makes performance ads: creator-style talking-actor videos, product demos with real screenshots, hook tests, static ads in every feed size, translation packs in up to 10 languages, competitor research from the public Ad Library and weekly ad batches. The bundled skills guide the brief, the script, the casting and the checks, and route any single generate or edit request to the right tool on the Mantinea MCP server. A Mantinea account is required. Generation spends workspace credits, and every paid step is quoted and confirmed before it runs.",
     "developerName": "Mantinea",
     "category": "Productivity",
     "capabilities": [

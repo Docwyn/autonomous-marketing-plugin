@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "autonomous": {
+    "mantinea": {
       "type": "http",
       "url": "https://app.mantinea.com/mcp"
     }

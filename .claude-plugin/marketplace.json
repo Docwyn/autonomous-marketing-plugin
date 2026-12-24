@@ -1,20 +1,20 @@
 {
-  "name": "autonomous-marketing",
+  "name": "mantinea",
   "owner": {
     "name": "Mantinea",
     "url": "https://app.mantinea.com"
   },
   "metadata": {
-    "description": "Autonomous Marketing plugins for Claude Code and Claude.",
-    "version": "1.2.0"
+    "description": "Mantinea plugins for Claude Code and Claude.",
+    "version": "1.3.0"
   },
   "plugins": [
     {
-      "name": "autonomous-marketing",
+      "name": "mantinea",
       "source": "./",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "category": "marketing",
-      "description": "Ad production skills (UGC ads, hook tests, translation packs, product demos, weekly batches, a media router) on the Autonomous Marketing MCP server."
+      "description": "Ad production skills (UGC ads, hook tests, translation packs, product demos, weekly batches, a media router) on the Mantinea MCP server."
     }
   ]
 }

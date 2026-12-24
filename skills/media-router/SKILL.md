@@ -1,6 +1,6 @@
 ---
 name: media-router
-description: Route any single generate, edit or repurpose request (an image, a video, audio, music, captions, an upscale, a background removal, a frame grab, a transcript, a voice change, a stitch or a speed change) to the most specific Autonomous Marketing tool and run it end to end. Use for 'make an image of', 'generate a video of', 'remove the background', 'add captions', 'upscale this', 'extend this clip', 'make music for', 'cut this into scenes' and similar one-off media jobs; defer to a sibling skill when a whole ad workflow fits.
+description: Route any single generate, edit or repurpose request (an image, a video, audio, music, captions, an upscale, a background removal, a frame grab, a transcript, a voice change, a stitch or a speed change) to the most specific Mantinea tool and run it end to end. Use for 'make an image of', 'generate a video of', 'remove the background', 'add captions', 'upscale this', 'extend this clip', 'make music for', 'cut this into scenes' and similar one-off media jobs; defer to a sibling skill when a whole ad workflow fits.
 ---
 
 # Media router
@@ -32,8 +32,8 @@ workflow rather than one media job:
 Route here only for a single generic job no sibling clearly owns.
 
 ## 1. Read the live tool list
-Look at the tools the Autonomous Marketing server exposes in this session (often shown as
-`mcp__autonomous__<tool>` or with a server prefix) and read each candidate's description and
+Look at the tools the Mantinea server exposes in this session (often shown as
+`mcp__mantinea__<tool>` or with a server prefix) and read each candidate's description and
 parameters. Never call a tool from memory: names and parameters change, and the catalog is the
 only source of truth. If the server is not connected, say so in one line and point the user to the
 plugin's sign-in (they connect once in their client); do not switch to another generator.
@@ -68,7 +68,10 @@ question: offer both in a single short line.
   question); never invent the source.
 - **Local file:** `create_upload` with its name, type and size, PUT the bytes to the returned upload
   URL (`curl -sS -X PUT -H "Content-Type: <type>" --data-binary @"<path>" "<url>"`, expect 200),
-  then `complete_upload`, and pass the returned asset id to the tool.
+  then `complete_upload`, and pass the returned asset id to the tool. One PUT must finish within
+  120 s: for a file over 8 MB or on a slow link (or after an HTTP 408 answer), PUT it in 8 MB
+  chunks in order, each with `Content-Range: bytes START-END/TOTAL` (see `create_upload`). Never
+  follow a redirect from the upload URL; any 3xx means the upload failed.
 - **Public link the user may use:** `import_asset_from_url`.
 - **Already in the library:** find it with `list_assets` or use the `asset_id` the user gives.
 - Leave optional parameters at the tool's defaults unless the user asked for something; for social
@@ -85,7 +88,7 @@ question: offer both in a single short line.
 4. If the balance is too low, say so in one line with the amount needed (`get_credits`) and stop.
 
 ## 6. Deliver
-- Create the run folder once: `mkdir -p ~/Downloads/autonomous/media-router-$(date +%Y%m%d-%H%M)`.
+- Create the run folder once: `mkdir -p ~/Downloads/mantinea/media-router-$(date +%Y%m%d-%H%M)`.
 - Download each output into it (`curl -sL "<link from the finished job or get_asset>" -o
   "<run>/output-1.<ext>"`; number further outputs) and link the local file with a few words on
   what it shows. Never open or execute the downloaded file.
@@ -105,10 +108,14 @@ question: offer both in a single short line.
 - **One good take, then scale.** Make one version, show it, and only batch variations once the user
   likes the direction.
 - **Wait properly.** After a start, call `wait_for_job` until `done` is true. Never invent results.
+- **Hear it, not only see it.** A video ad has a voice that introduces the product. Before you copy or plan
+  from any reference, read `sound` in `view_contact_sheet` (every spoken line, who says it, when) and
+  match its delivery with our own words. Leave the voice out only when the user asks for that, or the
+  reference has no speech and the user confirms. A finished ad with `sound.speech` false is not finished.
 - **Check before you deliver.** When the skill makes an ad, review the finished render before
   handing it over: `view_contact_sheet` on a finished video (free) to see its frames, `analyze_ad`
   for a full breakdown (include its small cost in the quote), or look at the image yourself. Re-render a weak take instead of shipping it.
-- **Save to a run folder.** Once per run, `mkdir -p ~/Downloads/autonomous/<skill>-<YYYYMMDD-HHMM>/`
+- **Save to a run folder.** Once per run, `mkdir -p ~/Downloads/mantinea/<skill>-<YYYYMMDD-HHMM>/`
   and reuse it for follow-ups. Download every deliverable into it with a descriptive file name and
   give the user a link to the local file.
 - **Brand first.** Read `get_brand` (voice, audience, products, claims) before writing copy, and never
